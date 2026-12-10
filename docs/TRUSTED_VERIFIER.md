@@ -60,3 +60,5 @@ Use the [GitHub activation handoff and offline rehearsal](GITHUB_ACTIVATION.md) 
 5. Independently verify the published identity/digest using the command above before distributing it to operators.
 
 This implementation does not publish a release, create a repository/tag, configure remote protections or claim observed hosted CI. The local candidate is explicitly a development build. Signed Testnet execution remains a separate credential/operator task; live trading stays disabled.
+
+The [verifier 1.0.0 independent-review handoff](INDEPENDENT_REVIEW_1.0.0.md) pins the completed CI candidate, retained investigation evidence, attribution limits and pending reviewer/release gates. Review and publication remain pending.
