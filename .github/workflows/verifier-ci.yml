@@ -37,6 +37,7 @@ jobs:
     env:
       BANDPILOT_TESTNET_KEY: ''
       BANDPILOT_TESTNET_SECRET: ''
+      BANDPILOT_FAILURE_ARTIFACTS: .ci-evidence/failures
       LABEL: ${{ matrix.os }}-py${{ matrix.python }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

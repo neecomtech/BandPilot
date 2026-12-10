@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,21 @@ from bandpilot.soak_recovery import Recovery
 
 class SoakRecoveryTests(unittest.TestCase):
     def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
-    def tearDown(self):self.tmp.cleanup()
+    def tearDown(self):
+        try:
+            destination=os.environ.get('BANDPILOT_FAILURE_ARTIFACTS')
+            result=self._outcome.result
+            if destination and any(test is self for test,_ in result.failures+result.errors):
+                target=Path(destination)/self._testMethodName
+                shutil.copytree(self.root,target)
+        finally:self.tmp.cleanup()
+
+    def assert_workload_passed(self,report,root):
+        detail=None
+        if report['status']!='passed':
+            path=root/'workload'/'report.json'
+            detail=json.loads(path.read_text()) if path.exists() else 'No workload report'
+        self.assertEqual(report['status'],'passed',dict(supervisor=report,workload=detail))
 
     def test_partial_resume_keeps_clock_events_and_prior_reports(self):
         root=self.root/'partial';limits=SoakLimits(hours=240,events=2)
@@ -154,10 +169,10 @@ class SoakRecoveryTests(unittest.TestCase):
     def test_resumed_financials_equal_uninterrupted_and_completed_resume_is_read_only(self):
         limits=SoakLimits(hours=240,seconds=180,cpu_seconds=150)
         baseline=run_soak(self.root/'baseline',limits)
-        self.assertEqual(baseline['status'],'passed',baseline.get('worker_error'))
+        self.assert_workload_passed(baseline,self.root/'baseline')
         root=self.root/'resumed';first=run_soak(root,replace(limits,events=2))
         final=run_soak(root,limits,resume=True,extend_budget=True)
-        self.assertEqual(final['status'],'passed',final)
+        self.assert_workload_passed(final,root)
         for key in ('local_account','fees','realized','completed_cycles','residuals','submitted_orders','trades'):
             self.assertEqual(final['end_state'][key],baseline['end_state'][key],key)
         clock=final['lineage']['fixture'];usage=final['lineage']['reserved_feed_events']
