@@ -188,3 +188,5 @@ Use `paper-soak-inspect --directory <lineage>` for frozen read-only inspection. 
 The [versioned trusted verifier and release process](docs/TRUSTED_VERIFIER.md) packages an isolated, dependency-free verify/restore launcher. CI covers full Windows/Linux suites and Windows/Linux/macOS consumers on Python 3.11–3.14; hosted results require running the workflows. Local builds are marked as development builds. Releases require tagged source, matrix success, reproducible artifact equality and authenticated GitHub provenance. Live trading stays disabled.
 
 For repository activation, `python -m tools.prepare_github --output data/github-activation-handoff --rehearse` prepares an allowlisted source handoff and tests clean tagged Git builds plus byte-preserving recheckout without credentials or remote writes. Follow the [activation runbook](docs/GITHUB_ACTIVATION.md) for the remaining operator steps.
+
+The [Ubuntu verifier-fixture investigation](docs/UBUNTU_VERIFIER_FIXTURE.md) records native exit-accounting evidence, bounded fail-closed resampling and exact-source lineage migration. Verifier 1.0.0 remains unpublished.
