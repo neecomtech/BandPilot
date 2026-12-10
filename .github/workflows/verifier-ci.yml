@@ -63,6 +63,8 @@ jobs:
         with:
           name: suite-evidence-${{ env.LABEL }}
           path: .ci-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
   cross-verify:
     needs: [distribution, full-suite]
     strategy:
@@ -94,3 +96,5 @@ jobs:
         with:
           name: cross-evidence-${{ matrix.os }}-py${{ matrix.python }}
           path: .ci-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
