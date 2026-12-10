@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -95,12 +96,15 @@ class VerifierReleaseTests(unittest.TestCase):
         self.assertIn('disables network',result.stderr)
 
     def test_distribution_verifies_and_restores_partial_lineage(self):
-        from bandpilot.paper_soak import run_soak,SoakLimits
+        from bandpilot.paper_soak import run_soak,SoakLimits,read_json
         from bandpilot.soak_portable import export_lineage
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);launcher=self.install(root)
             report=run_soak(root/'lineage',SoakLimits(hours=240,events=2,seconds=60,cpu_seconds=30))
-            self.assertEqual(report['status'],'resource_limited')
+            if report['status']!='resource_limited':
+                destination=os.environ.get('BANDPILOT_FAILURE_ARTIFACTS')
+                if destination:shutil.copytree(root,Path(destination)/self._testMethodName)
+            self.assertEqual(report['status'],'resource_limited',dict(supervisor=report,workload=read_json(root/'lineage/workload/report.json')))
             bundle=root/'lineage.zip';export_lineage(root/'lineage',bundle)
             digest=hashlib.sha256(bundle.read_bytes()).hexdigest()
             result=self.invoke(launcher,'--archive',str(bundle),'--expected-sha256',digest,'--restore-directory',str(root/'restored'),cwd=root)
