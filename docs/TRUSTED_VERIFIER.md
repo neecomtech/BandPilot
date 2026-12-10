@@ -45,9 +45,9 @@ The deterministic ZIP uses sorted stored entries, fixed timestamps and explicit 
 | Role | Hosts | Python | Evidence |
 | --- | --- | --- | --- |
 | Full suite and bundle producers | Windows 2025, Ubuntu 24.04 | 3.11–3.14 | All tests without skips; native hard limits; partial inventory bundle per host/version |
-| Shipped verifier consumers | Above plus macOS 15 | 3.11–3.14 | Verify and restore all eight producer bundles with the same distribution |
+| Shipped verifier consumers | Above plus macOS 15 Intel (`macos-15-intel`) | 3.11–3.14 | Verify and restore all eight producer bundles with the same distribution |
 
-macOS is verifier-only: hard supervised soak execution remains unsupported there. Consumer checks preserve source hashes, semantic accounting and inherited budget facts through UTF-8 paths and fresh-directory restoration. Jobs upload host/Python/SQLite versions, results and artifact digests. Actions are pinned to reviewed commit SHAs. No Testnet credentials or external market feeds are needed. Hosted matrices remain unobserved until pushed to an activated GitHub repository; local Windows results do not establish Linux/macOS success.
+macOS is verifier-only: hard supervised soak execution remains unsupported there. Consumer checks preserve source hashes, semantic accounting and inherited budget facts through UTF-8 paths and fresh-directory restoration. Jobs upload host/Python/SQLite versions, results and artifact digests. Actions are pinned to reviewed commit SHAs. No Testnet credentials or external market feeds are needed. The macOS architecture is explicitly pinned: initial public CI passed on ARM64/Python 3.14, but GitHub cancelled three other ARM jobs before execution because runners could not be acquired. The maintained gate uses the documented standard Intel image and retains all Python versions and producer checks; see [GitHub's runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Hosted results and their exact source commits are recorded in PROGRESS.md; local checks alone do not establish hosted coverage.
 
 To publish after review:
 
