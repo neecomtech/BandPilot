@@ -1,0 +1,33 @@
+name: Windows reconnect investigation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-311:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      BANDPILOT_TESTNET_KEY: ''
+      BANDPILOT_TESTNET_SECRET: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Concurrent stock sampling and atomic publication
+        run: python -m tools.windows_reconnect --stat-race --output .ci-evidence/reconnect/stat-race --race-seconds 5
+      - name: Repeated stock disconnect/backfill boundaries
+        run: python -m tools.windows_reconnect --output .ci-evidence/reconnect/stock-prefix --iterations 20 --max-seconds 180
+      - name: Native sharing denial and same-lineage recovery equivalence
+        run: python -m tools.windows_reconnect --fault-checkpoint --full --output .ci-evidence/reconnect/fault-full --iterations 1 --max-seconds 600
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-reconnect-diagnostics-attempt-${{ github.run_attempt }}
+          path: .ci-evidence/reconnect/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

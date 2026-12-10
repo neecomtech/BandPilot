@@ -35,7 +35,7 @@ class LinuxExitSamplingTests(unittest.TestCase):
         from bandpilot.soak_integrity import inspect_lineage,inventory
         from bandpilot.soak_migration import migrate_lineage
         catalog=json.loads((Path(__file__).resolve().parents[1]/'bandpilot/migrations/durable-v2-baseline.json').read_text())
-        pins=catalog['adapters'][-1]['source_sha256']
+        pins=next(e for e in catalog['adapters'] if e['adapter']=='durable-v2-linux-exit-sampling-preserve-state')['source_sha256']
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);source=root/'old';run_soak(source,SoakLimits(hours=240,events=2))
             db=sqlite3.connect(source/'soak.sqlite',isolation_level=None)

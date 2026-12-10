@@ -54,9 +54,17 @@ def read_json(path,default=None):
 def disk_usage(root):
     total=0
     for directory,_,files in os.walk(root):
-        for name in files:
-            try:total+=(Path(directory)/name).stat().st_size
-            except FileNotFoundError:pass  # WAL checkpoint/atomic replacement.
+        # Windows Path.stat may briefly open a file with no sharing, racing the
+        # worker's atomic report replacement. DirEntry uses enumeration metadata
+        # for ordinary Windows files and does not open their contents/handles.
+        names=set(files)
+        try:
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    if entry.name not in names:continue
+                    try:total+=entry.stat().st_size
+                    except FileNotFoundError:pass  # WAL checkpoint/atomic replacement.
+        except FileNotFoundError:pass  # A directory disappeared between scans.
     return total
 
 
