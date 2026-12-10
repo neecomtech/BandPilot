@@ -1,0 +1,11 @@
+{
+  "strategy": {
+    "pair": "BTCUSDT", "budget": "600", "loss": "0.12",
+    "minimum_profit": "1", "fee": "0.001", "slippage": "0.001"
+  },
+  "operator": {
+    "testnet_access_confirmed": false,
+    "api_restrictions_confirmed": false,
+    "hosting_region": ""
+  }
+}

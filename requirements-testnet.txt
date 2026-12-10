@@ -1,0 +1,2 @@
+# Optional transport only. Existing paper/replay commands remain dependency-free.
+websocket-client==1.9.2

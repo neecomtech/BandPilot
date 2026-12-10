@@ -1,0 +1,1743 @@
+{
+  "warning": "Synthetic only. Not evidence of market profitability. Regime-market comparison and intrabar sensitivity remain unfinished.",
+  "holdout": "last 320 hours reserved before comparisons",
+  "runs": [
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "0.4106124072606023100",
+      "net_return": "0.03536658130990669615",
+      "max_mark_to_market_drawdown": "0.02046195618876082940416770791",
+      "all_six_buys": 0,
+      "committed_hours": 247,
+      "cycle_hours": [
+        59.0,
+        61.0,
+        68.0,
+        59.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "621.2199487859440176900",
+      "buy_hold_return": "-0.0021233605300323351567594514",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 5.3313312561651003000; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 5.2738345696828637200; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 5.2428304852758457800; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 5.3719524748202078900; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "0.82039467085186409",
+      "net_return": "0.03396397114168704318333333333",
+      "max_mark_to_market_drawdown": "0.02042882448995600328770077995",
+      "all_six_buys": 0,
+      "committed_hours": 247,
+      "cycle_hours": [
+        59.0,
+        61.0,
+        68.0,
+        59.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "620.37838268501222591",
+      "buy_hold_return": "-0.0041171205473946632787791629",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 5.12088712957923170; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 5.06350524709965308; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 5.03256306874681742; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 5.16142723958652371; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "2.45124635033572728",
+      "net_return": "0.02838128847373338786666666667",
+      "max_mark_to_market_drawdown": "0.02029660135613514903636141744",
+      "all_six_buys": 0,
+      "committed_hours": 247,
+      "cycle_hours": [
+        59.0,
+        61.0,
+        68.0,
+        59.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "617.02877308424003272",
+      "buy_hold_return": "-0.0120524343922271073121612232",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 4.28327522984694640; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 4.22635058628469536; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 4.19565496603554064; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 4.32349230207285032; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "0.8253314001218396025",
+      "net_return": "0.0844074665792622756625",
+      "max_mark_to_market_drawdown": "0.05015334542216211423897325458",
+      "all_six_buys": 0,
+      "committed_hours": 295,
+      "cycle_hours": [
+        71.0,
+        73.0,
+        80.0,
+        71.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "650.6444799475573653975",
+      "buy_hold_return": "-0.0021233605300323351567594514",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1704376800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 12.7143213834675983250; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1704952800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 12.5982077678465242300; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1705528800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 12.5355955277371393950; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1706104800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 12.7963552685061034475; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "1.64899053988982125",
+      "net_return": "0.08157500934321904791666666667",
+      "max_mark_to_market_drawdown": "0.05071933408471333403916211621",
+      "all_six_buys": 0,
+      "committed_hours": 295,
+      "cycle_hours": [
+        71.0,
+        73.0,
+        80.0,
+        71.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "648.94500560593142875",
+      "buy_hold_return": "-0.0041171205473946632787791629",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1704376800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 12.28934658193626250; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1704952800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 12.17346478613735500; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1705528800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 12.11097755081995750; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1706104800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 12.37121668703785375; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "7.42426794797522853",
+      "net_return": "0.1242067375840571357833333333",
+      "max_mark_to_market_drawdown": "0.07365454979248834607799869027",
+      "all_six_buys": 0,
+      "committed_hours": 295,
+      "cycle_hours": [
+        71.0,
+        73.0,
+        80.0,
+        71.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "674.52404255043428147",
+      "buy_hold_return": "-0.0120524343922271073121612232",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1704373200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1704384000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1704625200000,
+          "text": "EXIT take profit: net cash P&L 18.71072241646860890; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1704949200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1704960000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705208400000,
+          "text": "EXIT take profit: net cash P&L 18.53674911038421036; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1705525200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1705536000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1705809600000,
+          "text": "EXIT take profit: net cash P&L 18.44293704230833814; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1706101200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1706112000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706353200000,
+          "text": "EXIT take profit: net cash P&L 18.83363398127312407; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "0.4105673777143384600",
+      "net_return": "0.03521655787160430256666666667",
+      "max_mark_to_market_drawdown": "0.02046195618876082940416770791",
+      "all_six_buys": 0,
+      "committed_hours": 243,
+      "cycle_hours": [
+        58.0,
+        60.0,
+        67.0,
+        58.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "621.1299347229625815400",
+      "buy_hold_return": "-0.0021233605300323351567594514",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "EXIT take profit: net cash P&L 5.3612984357751126200; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "EXIT take profit: net cash P&L 5.2159897944705978700; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "EXIT take profit: net cash P&L 5.1817225096730034200; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "EXIT take profit: net cash P&L 5.3709239830438676300; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "0.82030474659628394",
+      "net_return": "0.03381424725614609343333333333",
+      "max_mark_to_market_drawdown": "0.02042882448995600328770077995",
+      "all_six_buys": 0,
+      "committed_hours": 243,
+      "cycle_hours": [
+        58.0,
+        60.0,
+        67.0,
+        58.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "620.28854835368765606",
+      "buy_hold_return": "-0.0041171205473946632787791629",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "EXIT take profit: net cash P&L 5.15079447352952018; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "EXIT take profit: net cash P&L 5.00577597092104493; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "EXIT take profit: net cash P&L 4.97157710783078138; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "EXIT take profit: net cash P&L 5.16040080140630957; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1704067200000,
+      "end": 1706371200000,
+      "gaps": 0,
+      "completed_cycles": 4,
+      "fees": "2.45097819035596848",
+      "net_return": "0.0282327576405003192",
+      "max_mark_to_market_drawdown": "0.02029660135613514903636141744",
+      "all_six_buys": 0,
+      "committed_hours": 243,
+      "cycle_hours": [
+        58.0,
+        60.0,
+        67.0,
+        58.0
+      ],
+      "open_position": null,
+      "open_position_net_liquidation_value": "0",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "616.93965458430019152",
+      "buy_hold_return": "-0.0120524343922271073121612232",
+      "events": [
+        {
+          "time": 1704369600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704412800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1704621600000,
+          "text": "EXIT take profit: net cash P&L 4.31294426161615856; residual 0.00000"
+        },
+        {
+          "time": 1704945600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1704988800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1705204800000,
+          "text": "EXIT take profit: net cash P&L 4.16908131717796056; residual 0.00000"
+        },
+        {
+          "time": 1705521600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1705564800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1705806000000,
+          "text": "EXIT take profit: net cash P&L 4.13515496259486896; residual 0.00000"
+        },
+        {
+          "time": 1706097600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706140800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1706349600000,
+          "text": "EXIT take profit: net cash P&L 4.32247404291120344; residual 0.00000"
+        }
+      ],
+      "period": "development"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.1525919493012718300",
+      "net_return": "0.0169880938376161141",
+      "max_mark_to_market_drawdown": "0.02046195618876082940416770791",
+      "all_six_buys": 0,
+      "committed_hours": 126,
+      "cycle_hours": [
+        62.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.05268",
+        "cost": "99.9992563068330000000",
+        "fees": "0.0499746408330000000",
+        "anchor": "94.9474500000",
+        "levels": [
+          {
+            "price": "92.09",
+            "status": "waiting"
+          },
+          {
+            "price": "89.33",
+            "status": "waiting"
+          },
+          {
+            "price": "86.65",
+            "status": "waiting"
+          },
+          {
+            "price": "84.05",
+            "status": "waiting"
+          },
+          {
+            "price": "81.53",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "104.9586763133272802900",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "610.1928563025696684600",
+      "buy_hold_return": "-0.0038096226440519384070354948",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 5.2334362960753881700; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.30492667488618337",
+      "net_return": "0.01628817685745015656666666667",
+      "max_mark_to_market_drawdown": "0.02042882448995600328770077995",
+      "all_six_buys": 0,
+      "committed_hours": 126,
+      "cycle_hours": [
+        62.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.05163",
+        "cost": "99.99938617368700000",
+        "fees": "0.09989948668700000",
+        "anchor": "94.994900000",
+        "levels": [
+          {
+            "price": "92.14",
+            "status": "waiting"
+          },
+          {
+            "price": "89.38",
+            "status": "waiting"
+          },
+          {
+            "price": "86.69",
+            "status": "waiting"
+          },
+          {
+            "price": "84.09",
+            "status": "waiting"
+          },
+          {
+            "price": "81.57",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "104.74910465117290731",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "609.77290611447009394",
+      "buy_hold_return": "-0.0058000135054998531784466250",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 5.02318763698418663; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.91169921752805304",
+      "net_return": "0.01350236403406301413333333333",
+      "max_mark_to_market_drawdown": "0.02029660135613514903636141744",
+      "all_six_buys": 0,
+      "committed_hours": 126,
+      "cycle_hours": [
+        62.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.04744",
+        "cost": "99.99936295450400000",
+        "fees": "0.29910078650400000",
+        "anchor": "95.184700000",
+        "levels": [
+          {
+            "price": "92.32",
+            "status": "waiting"
+          },
+          {
+            "price": "89.55",
+            "status": "waiting"
+          },
+          {
+            "price": "86.87",
+            "status": "waiting"
+          },
+          {
+            "price": "84.26",
+            "status": "waiting"
+          },
+          {
+            "price": "81.73",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "103.91442713394818152",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "608.10141842043780848",
+      "buy_hold_return": "-0.0137219178580462530696344405",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 4.18635424099362696; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.3062101277593147825",
+      "net_return": "0.040799794715636471275",
+      "max_mark_to_market_drawdown": "0.05046431897896136993926235764",
+      "all_six_buys": 0,
+      "committed_hours": 150,
+      "cycle_hours": [
+        74.0
+      ],
+      "open_position": {
+        "start": 1707249600000,
+        "qty": "2.12587",
+        "cost": "199.9990731738060000000",
+        "fees": "0.0999495618060000000",
+        "anchor": "95.2476000000",
+        "levels": [
+          {
+            "price": "92.39",
+            "status": "filled"
+          },
+          {
+            "price": "89.61",
+            "status": "waiting"
+          },
+          {
+            "price": "86.92",
+            "status": "waiting"
+          },
+          {
+            "price": "84.32",
+            "status": "waiting"
+          },
+          {
+            "price": "81.79",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 2
+      },
+      "open_position_net_liquidation_value": "211.9623258865116325475",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "624.4798768293818827650",
+      "buy_hold_return": "-0.0038096226440519384070354948",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1706680800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 12.5166241166762502175; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "BUY level 0: 1.04937 at 95.2476000000; fee 0.0499749870060000000"
+        },
+        {
+          "time": 1707256800000,
+          "text": "BUY level 1: 1.07650 at 92.8464000000; fee 0.0499745748000000000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.61190285120325125",
+      "net_return": "0.03938636904874867083333333333",
+      "max_mark_to_market_drawdown": "0.05102991685785033914898837131",
+      "all_six_buys": 0,
+      "committed_hours": 150,
+      "cycle_hours": [
+        74.0
+      ],
+      "open_position": {
+        "start": 1707249600000,
+        "qty": "2.12375",
+        "cost": "199.99936753596800000",
+        "fees": "0.19979956796800000",
+        "anchor": "95.295200000",
+        "levels": [
+          {
+            "price": "92.43",
+            "status": "filled"
+          },
+          {
+            "price": "89.66",
+            "status": "waiting"
+          },
+          {
+            "price": "86.97",
+            "status": "waiting"
+          },
+          {
+            "price": "84.36",
+            "status": "waiting"
+          },
+          {
+            "price": "81.83",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 2
+      },
+      "open_position_net_liquidation_value": "211.53914494920120375",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "623.63182142924920250",
+      "buy_hold_return": "-0.0058000135054998531784466250",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1706680800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 12.09204401601599875; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "BUY level 0: 1.04832 at 95.295200000; fee 0.09989986406400000"
+        },
+        {
+          "time": 1707256800000,
+          "text": "BUY level 1: 1.07543 at 92.892800000; fee 0.09989970390400000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "immediate",
+        "exit": "reentry",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "2.75271841418754429",
+      "net_return": "0.05999984429190148496666666667",
+      "max_mark_to_market_drawdown": "0.07410802193247493423516985521",
+      "all_six_buys": 0,
+      "committed_hours": 150,
+      "cycle_hours": [
+        74.0
+      ],
+      "open_position": {
+        "start": 1707249600000,
+        "qty": "3.20119",
+        "cost": "299.99826189706000000",
+        "fees": "0.89730287706000000",
+        "anchor": "95.485600000",
+        "levels": [
+          {
+            "price": "92.62",
+            "status": "filled"
+          },
+          {
+            "price": "89.84",
+            "status": "filled"
+          },
+          {
+            "price": "87.14",
+            "status": "waiting"
+          },
+          {
+            "price": "84.53",
+            "status": "waiting"
+          },
+          {
+            "price": "81.99",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 3
+      },
+      "open_position_net_liquidation_value": "317.58365634014700527",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "635.99990657514089098",
+      "buy_hold_return": "-0.0137219178580462530696344405",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1706677200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1706688000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "1H upper-band touch: exit armed"
+        },
+        {
+          "time": 1706940000000,
+          "text": "EXIT take profit: net cash P&L 18.41451213205388571; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "BUY level 0: 1.04414 at 95.485600000; fee 0.29910100315200000"
+        },
+        {
+          "time": 1707253200000,
+          "text": "BUY level 1: 1.05747 at 94.282000000; fee 0.29910115962000000"
+        },
+        {
+          "time": 1707264000000,
+          "text": "BUY level 2: 1.09958 at 90.671200000; fee 0.29910071428800000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.0005",
+        "slippage": "0.0005",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.1525610628045057000",
+      "net_return": "0.01688519032589029098333333333",
+      "max_mark_to_market_drawdown": "0.02046195618876082940416770791",
+      "all_six_buys": 0,
+      "committed_hours": 125,
+      "cycle_hours": [
+        61.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.05268",
+        "cost": "99.9992563068330000000",
+        "fees": "0.0499746408330000000",
+        "anchor": "94.9474500000",
+        "levels": [
+          {
+            "price": "92.09",
+            "status": "waiting"
+          },
+          {
+            "price": "89.33",
+            "status": "waiting"
+          },
+          {
+            "price": "86.65",
+            "status": "waiting"
+          },
+          {
+            "price": "84.05",
+            "status": "waiting"
+          },
+          {
+            "price": "81.53",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "104.9586763133272802900",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "610.1311141955341745900",
+      "buy_hold_return": "-0.0038096226440519384070354948",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "EXIT take profit: net cash P&L 5.1716941890398943000; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.05268 at 94.9474500000; fee 0.0499746408330000000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.001",
+        "slippage": "0.001",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.30486499437950230",
+      "net_return": "0.01618547881382617501666666667",
+      "max_mark_to_market_drawdown": "0.02042882448995600328770077995",
+      "all_six_buys": 0,
+      "committed_hours": 125,
+      "cycle_hours": [
+        61.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.05163",
+        "cost": "99.99938617368700000",
+        "fees": "0.09989948668700000",
+        "anchor": "94.994900000",
+        "levels": [
+          {
+            "price": "92.14",
+            "status": "waiting"
+          },
+          {
+            "price": "89.38",
+            "status": "waiting"
+          },
+          {
+            "price": "86.69",
+            "status": "waiting"
+          },
+          {
+            "price": "84.09",
+            "status": "waiting"
+          },
+          {
+            "price": "81.57",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "104.74910465117290731",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "609.71128728829570501",
+      "buy_hold_return": "-0.0058000135054998531784466250",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "EXIT take profit: net cash P&L 4.96156881080979770; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.05163 at 94.994900000; fee 0.09989948668700000"
+        }
+      ],
+      "period": "holdout"
+    },
+    {
+      "settings": {
+        "pair": "BTCUSDT",
+        "budget": "600",
+        "loss": "0.12",
+        "minimum_profit": "1",
+        "fee": "0.003",
+        "slippage": "0.003",
+        "tick": "0.01",
+        "step": "0.00001",
+        "min_notional": "5",
+        "entry": "recovery",
+        "exit": "touch",
+        "intrabar": "loss_first"
+      },
+      "source": "synthetic engineering fixture",
+      "start": 1706371200000,
+      "end": 1707523200000,
+      "gaps": 0,
+      "completed_cycles": 1,
+      "fees": "0.91151528224478160",
+      "net_return": "0.0134004843243843332",
+      "max_mark_to_market_drawdown": "0.02029660135613514903636141744",
+      "all_six_buys": 0,
+      "committed_hours": 125,
+      "cycle_hours": [
+        61.0
+      ],
+      "open_position": {
+        "start": 1707292800000,
+        "qty": "1.04744",
+        "cost": "99.99936295450400000",
+        "fees": "0.29910078650400000",
+        "anchor": "95.184700000",
+        "levels": [
+          {
+            "price": "92.32",
+            "status": "waiting"
+          },
+          {
+            "price": "89.55",
+            "status": "waiting"
+          },
+          {
+            "price": "86.87",
+            "status": "waiting"
+          },
+          {
+            "price": "84.26",
+            "status": "waiting"
+          },
+          {
+            "price": "81.73",
+            "status": "waiting"
+          }
+        ],
+        "tp": null,
+        "buys": 1
+      },
+      "open_position_net_liquidation_value": "103.91442713394818152",
+      "residuals": [],
+      "residual_marked_value": "0",
+      "ending_equity": "608.04029059463059992",
+      "buy_hold_return": "-0.0137219178580462530696344405",
+      "events": [
+        {
+          "time": 1706673600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1706716800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        },
+        {
+          "time": 1706936400000,
+          "text": "EXIT take profit: net cash P&L 4.12522641518641840; residual 0.00000"
+        },
+        {
+          "time": 1707249600000,
+          "text": "4H below lower band: entry armed"
+        },
+        {
+          "time": 1707292800000,
+          "text": "BUY level 0: 1.04744 at 95.184700000; fee 0.29910078650400000"
+        }
+      ],
+      "period": "holdout"
+    }
+  ]
+}

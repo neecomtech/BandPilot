@@ -1,0 +1,46 @@
+"""BandPilot verifier @VERSION@; authenticate the release archive before execution."""
+import sys
+if not sys.flags.isolated or not sys.flags.no_site:
+    raise SystemExit('Run with: python -I -S verify.py ...')
+sys.dont_write_bytecode=True
+import hashlib
+import json
+import os
+from pathlib import Path
+
+def validate():
+    root=Path(__file__).resolve().parent
+    if sys.implementation.name!='cpython' or not (3,11)<=sys.version_info[:2]<=(3,14):raise ValueError('Supported CPython versions: 3.11 through 3.14')
+    if (root/'RELEASE.json').stat().st_size>1048576:raise ValueError('Release manifest too large')
+    raw=(root/'RELEASE.json').read_bytes()
+    if len(raw)>1048576 or hashlib.sha256(raw).hexdigest()!='@MANIFEST_SHA256@':raise ValueError('Release manifest checksum mismatch')
+    manifest=json.loads(raw)
+    if manifest['schema']!=1 or manifest['version']!='@VERSION@' or manifest['capabilities']!=['verify','restore']:
+        raise ValueError('Unsupported verifier release')
+    expected=set(manifest['files'])|{'verify.py','RELEASE.json'}
+    if len(expected)>128:raise ValueError('Release file limit exceeded')
+    actual=set();stack=[root];visited=0
+    while stack:
+        with os.scandir(stack.pop()) as entries:
+            for entry in entries:
+                visited+=1
+                if visited>256:raise ValueError('Release path limit exceeded')
+                path=Path(entry.path)
+                if path.is_symlink() or getattr(path,'is_junction',lambda:False)():raise ValueError('Linked release payload rejected')
+                if entry.is_dir(follow_symlinks=False):stack.append(path);continue
+                if not entry.is_file(follow_symlinks=False):raise ValueError('Unexpected release payload')
+                relative=path.relative_to(root).as_posix();actual.add(relative)
+                if relative in manifest['files']:
+                    record=manifest['files'][relative]
+                    if entry.stat().st_size!=record['bytes'] or record['bytes']>2097152:raise ValueError('Release file size mismatch')
+                    if hashlib.sha256(path.read_bytes()).hexdigest()!=record['sha256']:raise ValueError('Release file checksum mismatch: '+relative)
+    if actual!=expected:raise ValueError('Unexpected/missing release files')
+    return root,manifest
+
+try:
+    root,manifest=validate()
+    sys.path.insert(0,str(root))
+    from bandpilot.trusted_verifier import main
+    raise SystemExit(main(manifest))
+except (ValueError,OSError,KeyError,TypeError) as exc:
+    raise SystemExit('Verifier release rejected: '+str(exc)) from None

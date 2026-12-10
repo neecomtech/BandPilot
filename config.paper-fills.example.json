@@ -1,0 +1,6 @@
+{
+  "latency_ms": 1000,
+  "interval_ms": 1000,
+  "fraction": ".4",
+  "timeout_ms": 10000
+}

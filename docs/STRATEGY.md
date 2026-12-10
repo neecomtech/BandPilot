@@ -1,0 +1,19 @@
+# Strategy specification v1
+
+Status: runnable paper/replay plus asynchronous Testnet integration simulation. See EXECUTION.md for implemented intent/fill recovery and the remaining exchange-activation gates. Proposed defaults below are reversible and exposed in configuration; validate them with the operator before exchange activation.
+
+BB: mean of 20 completed closes ± 2 sqrt(sum((close-mean)^2)/20), Decimal throughout. UTC hourly boundaries; 4h boundary is epoch hour modulo four. Discontinuous candles block progress. Entry arms below 4h lower band, expires after six subsequent 4h candles, triggers on a later close >= lower band. Expiry takes precedence. A closed cycle clears both setups; only later signals may rearm.
+
+One pair, one cycle. Six allocations including quote commission; budget / 6 / (1+fee) is maximum buy notional per level. Market first buy on next 1h open with slippage in replay, or a subsequent fresh quote in asynchronous execution. Fixed ladder anchored to terminal first-order fill VWAP, prices floor to tick, levels anchor * .97^n. Add orders are software-triggered market orders, not resting exchange limit orders. Each level executes at most once. First terminal partial buy anchors using confirmed fills; unused allocation is not redistributed. An unresolved order blocks further submissions; cancel/query reconciliation remains available. The journal-to-engine connection is simulated and tested; actual Testnet activation still requires preflight.
+
+Loss threshold is fraction of fee-inclusive deployed cost: estimated net liquidation proceeds <= cost * (1-loss). It includes fees, sell slippage and open inventory, not unused cycle budget. Evaluate before buys and TP. On hourly replay, detect intrabar threshold crossing and conservatively prioritize exit before all adds; gap fills use open if worse. Continuous paper risk sampling with real quotes is not yet implemented.
+
+TP arms only on a full 1h candle starting at or after the first fill, with high >= current upper band. Later close below upper band schedules sell next open. Check estimated minimum quote profit at decision AND execution; failed threshold clears arm and requires fresh touch. Default minimum profit is 1 quote unit. Touch variant schedules after the touch candle closes. Entry variant schedules immediately after the first below-band close.
+
+Buy and sell fees in this milestone are quote-denominated modeled fees. Future actual accounting: base commissions reduce inventory; quote commissions adjust cost/proceeds; third-asset fees require contemporaneous quote valuation and block finalized P&L until available. Never subtract third-asset units directly from quote P&L.
+
+Pause blocks entries/adds and clears pending buys; loss and TP monitoring continue. Resume retains fixed unused levels. Manual exit requires explicit confirmation. Paper sell floors quantity to step; below-minimum remainder is recorded with valuation, and closed cycles retain residual as attributable inventory in the ledger. Future exchange exits must cancel buys, reconcile late fills, then sell in repeated bounded attempts, recording residuals.
+
+State: idle -> armed -> pending entry -> active -> pending exit -> closed; pause overlays buy permission. Each hourly event and resulting state is committed atomically in SQLite. Single worker uses BEGIN IMMEDIATE; cursor and state share transaction. Restart loads cursor, setups, cycle, pending decision and ledger. Unknown exchange intents must reconcile before retry. Live mode is rejected in code, independently of UI.
+
+Stack: Python 3.11+ standard library (Decimal, SQLite, HTTP), browser HTML/CSS/JS. No dependency installation, portable durable transactions and deterministic arithmetic. Separate worker and HTTP processes prove browser independence. Localhost-only dashboard; remote hosting/authentication is outside first runnable milestone.

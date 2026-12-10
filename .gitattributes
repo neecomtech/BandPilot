@@ -1,0 +1,6 @@
+# Preserve exact lineage implementation fingerprints on every checkout platform.
+bandpilot/** -text
+verifier/** text eol=lf
+tools/** text eol=lf
+tests/** text eol=lf
+.github/** text eol=lf

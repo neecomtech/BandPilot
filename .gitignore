@@ -1,0 +1,17 @@
+__pycache__/
+data/**
+!data/backtest.json
+*.pyc
+data/*.sqlite*
+data/**/*.sqlite*
+data/**/worker.lock
+.env
+*.key
+data/*.log
+data/dashboard-check.js
+dist/
+.ci-evidence/
+.ci-input/
+data/ci-validation-deps/
+data/ci-validation-tools/
+data/verifier-release-installed/

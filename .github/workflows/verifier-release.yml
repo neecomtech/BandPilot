@@ -1,0 +1,98 @@
+name: Publish trusted verifier release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact verifier/VERSION; dispatch on the corresponding verifier-vX.Y.Z tag'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: verifier-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - name: Require matching tag and protected release environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_INPUT: ${{ inputs.version }}
+        run: python -m tools.release_activation --version "$VERSION_INPUT"
+  gate:
+    needs: preflight
+    if: github.ref_type == 'tag' && github.ref_name == format('verifier-v{0}', inputs.version)
+    uses: ./.github/workflows/verifier-ci.yml
+    permissions:
+      contents: read
+  publish:
+    needs: gate
+    if: github.ref_type == 'tag' && github.ref_name == format('verifier-v{0}', inputs.version)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: verifier-release
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      VERSION_INPUT: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Recheck release protections after environment approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m tools.release_activation --version "$VERSION_INPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verifier-distribution
+          path: .ci-input/tested
+      - name: Rebuild the exact clean tagged source
+        run: python -m bandpilot.verifier_release build --output dist --revision "$GITHUB_SHA" --version "$VERSION_INPUT"
+      - name: Require byte equality with the cross-platform tested artifact
+        run: python -m tools.ci_gate compare --expected .ci-input/tested --actual dist
+      - name: Attest release provenance with GitHub OIDC
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/bandpilot-verifier-*.zip
+      - name: Preserve the attestation for offline consumers
+        env:
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp -- "$ATTESTATION_BUNDLE" dist/provenance.intoto.jsonl
+      - name: Publish once; existing tags/assets are never clobbered
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          version=os.environ['VERSION_INPUT']
+          info=json.loads((Path('dist')/f'bandpilot-verifier-{version}.build.json').read_text())
+          Path('dist/RELEASE_NOTES.md').write_text(
+              f"BandPilot verifier {version}\n\nSource commit: {info['source_revision']}\n\n"
+              f"SHA256: {info['sha256']}\n\n"
+              "Full Windows/Linux CPython 3.11-3.14 suite and all-producer bundle verification on Windows/Linux/macOS passed in this workflow. "
+              "Authenticate the attestation/repository/workflow/tag/commit before extraction. Run with python -I -S verify.py. "
+              "Offline verify/restore only; live trading disabled.\n", encoding='utf-8')
+          PY
+          gh release create "$GITHUB_REF_NAME" dist/bandpilot-verifier-*.zip dist/bandpilot-verifier-*.sha256 dist/bandpilot-verifier-*.build.json dist/provenance.intoto.jsonl --verify-tag --title "BandPilot verifier $VERSION_INPUT" --notes-file dist/RELEASE_NOTES.md

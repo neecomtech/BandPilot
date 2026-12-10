@@ -1,0 +1,7 @@
+{
+  "pair": "BTCUSDT", "budget": "600", "loss": "0.12",
+  "minimum_profit": "1", "fee": "0.001", "slippage": "0.001",
+  "tick": "0.01", "step": "0.00001", "min_notional": "5",
+  "entry": "recovery", "exit": "reentry", "intrabar": "loss_first",
+  "quote_step": "0.00000001", "min_qty": "0", "max_qty": "0"
+}
