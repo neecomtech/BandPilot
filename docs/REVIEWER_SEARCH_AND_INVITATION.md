@@ -1,6 +1,6 @@
 # Reviewer search and unsent invitation
 
-Prepared 2026-12-10. No reviewer selected, contacted, invited or approved. Budget and timetable are undecided. Verifier 1.0.0 remains unpublished; live trading stays disabled. The release workflow remains disabled and release tags frozen.
+Prepared 2026-12-10. No reviewer selected, contacted, invited or approved. Owner subsequently chose volunteer referrals first; timetable remains undecided. The professional draft is retained as an unused alternative. Verifier 1.0.0 remains unpublished; live trading stays disabled. The release workflow remains disabled and release tags frozen.
 
 ## Shortlist and approach
 
@@ -65,3 +65,5 @@ The review brief is https://github.com/neecomtech/BandPilot/blob/ec9bb7e/docs/IN
 ## Next actions
 
 Owner chooses budget route and recipient/channel, personalizes the relevant draft and authorizes sending if desired. No contact form submission, email, community post, review request or GitHub access invitation has been sent. Track replies and verify a proposed individual's identity before onboarding. Preserve the existing evidence packet unchanged; current ruleset state is documented separately in RELEASE_PROTECTIONS.md. Do not grant access to a firm-wide account as a substitute for identifying the actual independent person.
+
+Selected volunteer route: see [OWASP SCVS channel choice and tailored messages](OWASP_VOLUNTEER_REFERRAL.md). Use its moderation check and volunteer-specific invitation instead of the earlier budget-undecided community draft. Nothing has been posted.
