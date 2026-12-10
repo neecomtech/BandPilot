@@ -33,3 +33,7 @@ The IO probe has no account and runs a guarded sampler concurrently with the unm
 The local reproduction runtime is official embedded CPython 3.11.9 / SQLite 3.45.1, with valid Python Software Foundation signatures checked before execution. Its embedded isolation flags differ from the installed CI interpreter; they are recorded rather than treated as identical environments. The manually dispatched `windows-reconnect.yml` workflow runs the same probes on an installed Windows 2025/Python 3.11 runner. It has read-only permissions, bounded duration and attempt-versioned diagnostic artifacts. It never publishes a verifier release.
 
 Local evidence is under `data/windows-reconnect-investigation/`, including the original failure report, runtime signatures/hashes, before/after race results, retained stock trials and controlled-fault recovery sessions. Exact results and hosted run links are recorded in PROGRESS.md.
+
+## Observed result
+
+The focused installed Windows 3.11 [diagnostic run](https://github.com/neecomtech/BandPilot/actions/runs/48635846641) passed with zero errors across 9,426 concurrent writes, 20 stock trials and a full native-denial/recovery equivalence profile. The subsequent [21-job matrix](https://github.com/neecomtech/BandPilot/actions/runs/48636989686) passed 168 tests on each of eight suite hosts/versions and all 96 bundle verification/restoration checks. The original exception remains unavailable; the reproduced sampler race is corrected, with failure capture retained for other causes. Verifier publication remains disabled.

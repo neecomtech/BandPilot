@@ -4,6 +4,8 @@ Buy the dip, one level at a time.
 
 [GitHub repository](https://github.com/neecomtech/BandPilot) · [Cross-platform CI](https://github.com/neecomtech/BandPilot/actions/workflows/verifier-ci.yml). Verifier publication is disabled pending an independent release reviewer and configured protections; version 1.0.0 is not yet published.
 
+The [Windows reconnect investigation](docs/WINDOWS_RECONNECT.md) documents the reproduced metadata-sampler/report-sharing race, qualified attribution, bounded diagnostic driver and source-pinned migration for existing lineages.
+
 Single-user Bollinger Band strategy research and paper replay for Binance Spot. Includes a persistent paper dashboard, historical backtests, and a Testnet market-data/account preflight worker. **Live execution is disabled.** Python 3.11+. Paper/replay need no third-party dependencies; Testnet streaming uses the optional package below. Run commands from `D:\BandPilot`.
 
 ```powershell
