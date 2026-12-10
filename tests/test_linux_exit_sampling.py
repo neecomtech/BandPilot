@@ -13,7 +13,7 @@ class LinuxExitSamplingTests(unittest.TestCase):
     def sample(self,status,state='Z'):
         guard=ProcessLimits.__new__(ProcessLimits);guard.job=None;guard.process=SimpleNamespace(pid=123)
         fields=[state]+['0']*20;fields[11]='120';fields[12]='30'
-        with patch.object(Path,'read_text',side_effect=[status,'123 (worker name) '+' '.join(fields)]),patch('os.sysconf',return_value=100,create=True):
+        with patch.object(Path,'read_text',side_effect=[status,'123 (worker name) '+' '.join(fields)]*10),patch('os.sysconf',return_value=100,create=True):
             return guard.usage()
 
     def test_zombie_keeps_final_cpu_and_live_samples_keep_memory(self):
@@ -27,6 +27,16 @@ class LinuxExitSamplingTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.sample('VmPeak: bad kB\n','R')
         guard=ProcessLimits.__new__(ProcessLimits);guard.job=None;guard.process=SimpleNamespace(pid=123)
         with patch.object(Path,'read_text',side_effect=FileNotFoundError):self.assertEqual(guard.usage(),{})
+
+    def test_exit_transition_resamples_and_preserves_final_cpu(self):
+        guard=ProcessLimits.__new__(ProcessLimits);guard.job=None;guard.process=SimpleNamespace(pid=123)
+        fields=['R']+['0']*20;fields[11]='120';fields[12]='30'
+        running='123 (worker) '+' '.join(fields)
+        fields[0]='Z';fields[12]='31'
+        terminal='123 (worker) '+' '.join(fields)
+        with patch.object(Path,'read_text',side_effect=['State: R',running,'State: Z',terminal]),patch('os.sysconf',return_value=100,create=True),patch('time.sleep') as sleep:
+            self.assertEqual(guard.usage(),dict(memory_peak_bytes=0,cpu_seconds=1.51))
+            sleep.assert_called_once_with(.001)
 
     def test_previous_portable_v2_has_exact_adapter_and_unchanged_budget(self):
         from bandpilot.paper_soak import run_soak,SoakLimits
