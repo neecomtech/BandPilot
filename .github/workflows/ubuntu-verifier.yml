@@ -1,0 +1,32 @@
+name: Ubuntu verifier-fixture investigation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ubuntu-313:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BANDPILOT_TESTNET_KEY: ''
+      BANDPILOT_TESTNET_SECRET: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Repeated stock partial fixtures with exception-local capture
+        run: python -m tools.ubuntu_verifier_probe --mode fixture --iterations 150 --max-seconds 600 --output .ci-evidence/ubuntu-probe/fixture
+      - name: Native short-worker exit observation
+        if: always()
+        run: python -m tools.ubuntu_verifier_probe --mode exit --iterations 300 --max-seconds 300 --output .ci-evidence/ubuntu-probe/exit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ubuntu-verifier-diagnostics-attempt-${{ github.run_attempt }}
+          path: .ci-evidence/ubuntu-probe/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
