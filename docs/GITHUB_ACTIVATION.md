@@ -1,6 +1,8 @@
 # GitHub activation and verifier 1.0.0 handoff
 
-This procedure prepares source and release inputs without sending code to GitHub or enabling trading. The current workspace has no Git repository/remote; GitHub CLI is not installed locally. No repository identity, authentication, hosted CI, protection configuration or publisher attestation has been established. Live trading remains disabled.
+The public repository is now [neecomtech/BandPilot](https://github.com/neecomtech/BandPilot), with CI enabled. The real publisher checkout is `D:/BandPilot/data/github-activation-handoff/source/`; the original `D:/BandPilot` workspace remains separate. Portable GitHub CLI is available at `D:/BandPilot/data/github-tools/2.106.1/unpacked/bin/gh.exe`, authenticated as neecomtech using the system keyring. Preserve that tools directory while Git's credential helper references it. No trading credentials were uploaded. Publication is manually disabled pending an independent release reviewer; no publisher attestation exists. See PROGRESS.md for exact hosted results and source commits. Live trading remains disabled.
+
+The preparation/bootstrap commands below document the original handoff and are for a fresh setup. Do not initialize or recreate the existing repository, overwrite a tag or push rehearsal repositories when continuing the activated project.
 
 ## Prepared source and offline rehearsal
 
