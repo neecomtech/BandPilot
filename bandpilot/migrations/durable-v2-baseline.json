@@ -58,12 +58,48 @@
         "worker_lock.py": "c50447d27fcf913f721cc6845100d0e88810711b1546cffe3ed39c0a9f6b6718"
       },
       "audit": "Pinned prior migrated v2 build; preserve prior receipt/archive inside a new origin snapshot and retain the complete audit prefix and budget floors."
+    },
+    {
+      "adapter": "durable-v2-linux-exit-sampling-preserve-state",
+      "from_protocol": "durable-offline-soak-v2",
+      "to_protocol": "durable-offline-soak-v2",
+      "source_sha256": {
+        "soak_recovery.py": "ad3373422f186bab5f82fdebce3ce24e74f92742b4f283e899837c8ecbfbe802",
+        "paper_soak.py": "386eb647d3e1042934b7715bc953e0821aa987c3023fc41567808cc5fab86385",
+        "paper_market.py": "b7791b47ca4def7377659382594881fdf381d6a0641746e1a461bfd7ba898864",
+        "paper_fills.py": "dbc8dfde55bbc1ebd4dd320c1925598356d448b72fcbac8f9260b215684ceb9e",
+        "fixture.py": "9c8c9bea261bd74d01f4c2fd1f5713be97d099def265ca2ae764ad603c9e1d5f",
+        "paper_acceptance.py": "439d11622c5d83497bb8907d370e2fe1a64fd5c465d57efea73aa05548e4d8cf",
+        "engine.py": "fe77d1300d631391f38f78760d9037eb8d9a65a230963423341a18bcc87cf3d6",
+        "execution.py": "957eb64cf2fc1e770f25fc291ebf97307d76c3c3333245b836d4ae6be6d38ef4",
+        "feed.py": "7fb1f8e7d044c70a10725df66aec171c7fee2ce3afa4c86982835554c1d8d6fb",
+        "dispatcher.py": "fdc900b5378cad662f0486f579124147d15d56285f051382eac3f4403922a986",
+        "testnet.py": "fe84e820825eb90c541eb423f0ff688ed60ccc95a9d643bd8e77311427261898",
+        "process_limits.py": "38f1d166b2aab7f47307c5ffa4a564eb8503a65625de1e82fe69737845d54e76",
+        "store.py": "4f885d7a66b318bfe457fff86703364b6b04b77b739f6f919035e3562472082e",
+        "preflight.py": "fb06ccd54beb602c5f345805faf493c256dcabf717e157603e3fa30962fa1366",
+        "rate.py": "e4a234c7b0e309ca77c55ea40d6b1e2320723124bb9bcfe4020af37f2e72bbbf",
+        "worker_lock.py": "c50447d27fcf913f721cc6845100d0e88810711b1546cffe3ed39c0a9f6b6718",
+        "soak_seals.py": "9b08c9964d9c306e3c550b0171f17712b97759ce365304c8f63c795045eb1fe6",
+        "soak_integrity.py": "403be28e77202bcb0b1fff8c027852906ad27f7e0f6800e0b5fd6c1de6fd32e2",
+        "soak_migration.py": "a4aeb20650765e80fdf1d57a522a3d419e3a0b93c67f28385c435ab2bdf731e4",
+        "migrations/durable-v1-baseline.json": "93498536055dd142795fa38cf50e80092bc69f667a8fc39c84762f7d1fea4ec7",
+        "soak_adapters.py": "b3ffd188037776dfb4fd16319293e9cab8f617151a3cfc8d9e097bc21cb74b68",
+        "soak_portable.py": "da00291b944ab7a8f7fd750239bd57f89a775b228528aac5c642557c9ffcda7b",
+        "migrations/durable-v2-baseline.json": "69307664212c657576956814e0854aaea51aaba7db036bb1ba558e92cf57d227"
+      },
+      "audit": "Pinned 23-file portable-v2 source before Linux zombie /proc sampling fix. Only exit-state resource observation and adapter metadata change; retain original accounting, action plan, clock/cursor, audit prefix, migration receipt archives and all budget charges. No executing old code."
     }
   ],
   "plan_contract_sha256": "69b38d8549d56bccac557a3ceabdf0c27ce4bc1d6380c8e7787b3fcd5fe008c7",
   "audited_metadata_changes": [
     "soak_recovery.py",
     "soak_integrity.py",
-    "soak_migration.py"
-  ]
+    "soak_migration.py",
+    "soak_adapters.py",
+    "migrations/durable-v2-baseline.json"
+  ],
+  "audited_runtime_target_sha256": {
+    "process_limits.py": "d5b1e7694925c8a5522121a7011228d4ef741e24797b1e86c2398c09e7d437ad"
+  }
 }

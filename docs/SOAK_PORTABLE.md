@@ -62,3 +62,9 @@ Release artifacts:
 - `data/v2-portable-release-final-verification.json`: migration, export, restoration and read-only continuation evidence.
 
 Tests cover both adapters, refusal of unreviewed execution changes, audit/receipt/archive ancestry, exact artifact round trips, budget preservation, Unicode/path relocation, external hash and data/manifest corruption, hostile ZIP/ZIP64 metadata, links/duplicates/traversal/device names, expanded-size limits and interrupted restoration. Windows behavior was observed; Linux portability/OS-limit CI remains unobserved on this host. Financial figures remain synthetic and do not establish profitability.
+# Linux exit-sampling transition
+
+The `durable-v2-linux-exit-sampling-preserve-state` adapter accepts the exact prior 23-file portable-v2 implementation. It creates a separate copy, retains original archives/audit/budget ancestry and rebinds source identity to the reviewed Linux exit-sampling correction. Prior receipts are archived using the existing ancestry-preserving path. Original lineages are never changed in place; verification of supported old sources remains available, while resumption requires explicit migration.
+
+The runtime exception is pinned to the exact reviewed `process_limits.py` target SHA256 in `audited_runtime_target_sha256`. It is not a general permission to change supervision code: any target drift rejects adapter selection, and all other stable modules plus the fixture-plan contract retain their existing checks. Only terminal `/proc` resource observation and adapter metadata changed; accounting, strategy, clock, cursor, reserved events and charged budgets are preserved.
+

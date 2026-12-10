@@ -70,8 +70,12 @@ class ProcessLimits:
             return dict(memory_peak_bytes=info.PeakJobMemoryUsed,cpu_seconds=(account.TotalUserTime+account.TotalKernelTime)/10000000)
         try:
             status=(__import__('pathlib').Path('/proc')/str(self.process.pid)/'status').read_text()
-            memory=int(next(v.split()[1] for v in status.splitlines() if v.startswith('VmPeak:')))*1024
+            peak=next((v.split()[1] for v in status.splitlines() if v.startswith('VmPeak:')),None)
             stat=(__import__('pathlib').Path('/proc')/str(self.process.pid)/'stat').read_text().rsplit(')',1)[1].split()
+            # Linux drops VmPeak on exit while /proc/stat still exposes final CPU ticks.
+            # Preserve those ticks; the supervisor retains the maximum prior memory sample.
+            if peak is None and stat[0] not in ('Z','X','x'):raise RuntimeError('Live worker memory accounting unavailable')
+            memory=0 if peak is None else int(peak)*1024
             return dict(memory_peak_bytes=memory,cpu_seconds=(int(stat[11])+int(stat[12]))/os.sysconf('SC_CLK_TCK'))
         except FileNotFoundError:return {}
 

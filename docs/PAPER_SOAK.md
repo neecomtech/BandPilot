@@ -100,3 +100,7 @@ The current release preserves four attempts: a two-event partial-fill stop, a sa
 
 
 New lineages now use durable v2 with transactional row checksums and an append-only control audit chain. Known durable-v1 releases must use `paper-soak-migrate` into a fresh directory before resuming under this runner. The adapter preserves the original archive, clock/cursor, fill model, budgets and launch ancestry. `paper-soak-inspect` verifies copied snapshots without trading. See [migration tooling](SOAK_MIGRATIONS.md).
+# Linux worker-exit resource observation
+
+Linux can remove `VmPeak` from a terminating worker's `/proc/<pid>/status` before its process entry disappears. The sampler accepts missing memory data only when `/proc/<pid>/stat` reports terminal state Z/X/x, retains the final CPU ticks and leaves the supervisor's previous maximum memory sample intact. Missing accounting for a live worker still fails closed. OS memory/CPU/parent-death guards and all cumulative budgets are unchanged. Existing portable-v2 lineages require the explicitly pinned copy migration described in SOAK_PORTABLE.md before resume under this source build.
+
